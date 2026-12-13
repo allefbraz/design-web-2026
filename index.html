@@ -71,6 +71,7 @@
           ]
         }
       },
+      computed: {
         oficinasVisiveis() {
           if (this.filtro === 'favoritas') {
             return this.oficinas.filter(oficina => oficina.favorita);
@@ -83,7 +84,7 @@
           this.novaOficina = '';
         },
         adicionarOficina() {
-          const titulo = this.novaOficina;
+          const titulo = this.novaOficina.trim();
           if (titulo === '') return;
 
           this.oficinas.push({ id: this.proximoId, titulo, favorita: false });
